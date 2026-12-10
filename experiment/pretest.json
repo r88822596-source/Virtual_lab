@@ -1,0 +1,130 @@
+{
+  "title": "Pre-Test: Superconductivity and the Meissner Effect",
+  "project": "Superconductivity and the Meissner Effect",
+  "description": "Assess prerequisite knowledge of electrical resistance, diamagnetism, critical temperature, and magnetic flux.",
+  "totalQuestions": 10,
+  "duration": 15,
+  "passingScore": 5,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Who discovered superconductivity in Mercury at 4.15 K in 1911?",
+      "options": [
+        "Michael Faraday",
+        "Heike Kamerlingh Onnes",
+        "Walther Meissner",
+        "John Bardeen"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Heike Kamerlingh Onnes discovered superconductivity in 1911 while cooling Mercury with liquid helium."
+    },
+    {
+      "id": 2,
+      "question": "What happens to the DC electrical resistance of a superconductor when cooled below its critical temperature Tc?",
+      "options": [
+        "It increases exponentially",
+        "It drops abruptly to zero",
+        "It equals that of silicon",
+        "It oscillates at 50 Hz"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Below Tc (and below critical field Bc), Cooper pairs flow with strictly zero DC electrical resistance."
+    },
+    {
+      "id": 3,
+      "question": "What does the Meissner–Ochsenfeld effect describe?",
+      "options": [
+        "Emission of X-rays at high voltage",
+        "Active expulsion of magnetic flux from the interior of a superconductor below Tc",
+        "Heating of a copper wire carrying AC current",
+        "Attraction of paramagnetic salts to a magnet"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Meissner effect is the expulsion of magnetic field lines from a superconductor, making B_int = 0."
+    },
+    {
+      "id": 4,
+      "question": "What is the magnetic susceptibility χ of an ideal superconductor in the Meissner state?",
+      "options": [
+        "+1",
+        "0",
+        "-1",
+        "+1000"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Because B = μ0(H + M) = 0, M = -H and therefore χ = M/H = -1 (perfect diamagnetism)."
+    },
+    {
+      "id": 5,
+      "question": "Which cryogenic liquid is sufficient to cool High-Tc YBCO (Tc ≈ 92 K) into the superconducting state?",
+      "options": [
+        "Boiling water (373 K)",
+        "Liquid Nitrogen (77 K)",
+        "Room-temperature oil (295 K)",
+        "Liquid Gallium (303 K)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Liquid nitrogen boils at 77 K, which is well below YBCO's critical temperature of 92 K."
+    },
+    {
+      "id": 6,
+      "question": "What are the bound electron pairs responsible for conventional superconductivity in BCS theory called?",
+      "options": [
+        "Lorentz dipoles",
+        "Cooper pairs",
+        "Hall carriers",
+        "Fermi ions"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In BCS theory, phonon-mediated attraction binds two electrons of opposite momentum and spin into a Cooper pair."
+    },
+    {
+      "id": 7,
+      "question": "How does a superconductor differ from a hypothetical 'perfect conductor' (ρ = 0 only) when cooled in an external magnetic field?",
+      "options": [
+        "A perfect conductor traps the magnetic flux, whereas a superconductor actively expels it",
+        "Both trap the magnetic flux permanently",
+        "A superconductor melts at 4 K",
+        "There is no difference between them"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A perfect conductor resists changes in flux (trapping field-cooled flux), while a true superconductor expels flux via the Meissner effect."
+    },
+    {
+      "id": 8,
+      "question": "Which parameter specifies the exponential decay length of a magnetic field entering a superconductor's surface?",
+      "options": [
+        "Verdet constant",
+        "London penetration depth (λL)",
+        "Planck length",
+        "Debye temperature"
+      ],
+      "correctAnswer": 1,
+      "explanation": "According to the London equation, magnetic field decays inside the surface as B(x) = B0 exp(-x/λL)."
+    },
+    {
+      "id": 9,
+      "question": "In Type-I superconductors, how does the critical magnetic field Bc(T) change as temperature T increases toward Tc?",
+      "options": [
+        "It increases toward infinity",
+        "It decreases parabolically and reaches zero at T = Tc",
+        "It stays constant for all T",
+        "It reverses sign at Tc/2"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Critical field obeys Bc(T) = Bc(0)[1 - (T/Tc)²], dropping to zero at T = Tc."
+    },
+    {
+      "id": 10,
+      "question": "Which physical phenomenon allows a permanent magnet to float stably above a cooled YBCO pellet?",
+      "options": [
+        "Electrostatic friction",
+        "Meissner screening repulsion combined with Type-II flux pinning",
+        "Archimedes air buoyancy",
+        "Thermal convection"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Repulsive screening currents provide lift while pinned Abrikosov flux vortices lock the magnet stably in 3D space."
+    }
+  ]
+}

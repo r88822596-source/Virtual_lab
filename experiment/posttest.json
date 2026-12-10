@@ -1,0 +1,130 @@
+{
+  "title": "Post-Test: Superconductivity and the Meissner Effect",
+  "project": "Superconductivity and the Meissner Effect",
+  "description": "Evaluate understanding of critical fields, London penetration depth, Type-I vs Type-II vortices, and Meissner levitation.",
+  "totalQuestions": 10,
+  "duration": 15,
+  "passingScore": 6,
+  "questions": [
+    {
+      "id": 1,
+      "question": "For Lead (Pb) with Tc = 7.19 K and Bc(0) = 0.080 T, what is the approximate critical magnetic field Bc at T = 4.2 K?",
+      "options": [
+        "0.027 T",
+        "0.053 T",
+        "0.080 T",
+        "0.120 T"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using Bc(T) = Bc(0)[1 - (T/Tc)²] = 0.080 × [1 - (4.2/7.19)²] ≈ 0.080 × 0.659 ≈ 0.053 T."
+    },
+    {
+      "id": 2,
+      "question": "How many critical magnetic fields characterize a Type-II superconductor such as Niobium or YBCO?",
+      "options": [
+        "One critical field (Bc)",
+        "Two critical fields (lower Bc1 and upper Bc2)",
+        "Zero critical fields",
+        "Four critical temperatures"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Type-II superconductors exhibit a Meissner phase below Bc1, a Mixed Vortex phase between Bc1 and Bc2, and a Normal phase above Bc2."
+    },
+    {
+      "id": 3,
+      "question": "In the Mixed (Shubnikov) state between Bc1 and Bc2 of a Type-II superconductor, how does magnetic flux penetrate the material?",
+      "options": [
+        "Uniformly everywhere without screening currents",
+        "In discrete quantized flux vortices (each carrying Φ0 = h / 2e)",
+        "Only along the outer perimeter",
+        "By converting the crystal into liquid"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Magnetic flux enters Type-II superconductors in quantized Abrikosov vortices carrying Φ0 = h/(2e) ≈ 2.07×10⁻¹⁵ Wb."
+    },
+    {
+      "id": 4,
+      "question": "What happens to the London penetration depth λL(T) as temperature T approaches Tc from below?",
+      "options": [
+        "It shrinks to zero",
+        "It diverges toward infinity as [1 - (T/Tc)⁴]^(-1/2)",
+        "It remains fixed at 1 nm",
+        "It becomes negative"
+      ],
+      "correctAnswer": 1,
+      "explanation": "As superfluid density ns(T) vanishes near Tc, λL(T) = λL(0)/√[1 - (T/Tc)⁴] diverges, allowing full field penetration."
+    },
+    {
+      "id": 5,
+      "question": "If a Type-I Mercury sample (Tc = 4.15 K) is cooled in a constant magnetic field of 0.020 T from 10 K down to 2.0 K, what happens when it crosses below Tc?",
+      "options": [
+        "It traps 0.020 T permanently inside",
+        "It expels the 0.020 T flux from its bulk (Meissner effect) because 0.020 T < Bc(2 K)",
+        "Its resistance increases 10x",
+        "It becomes ferromagnetic"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because Bc(2 K) ≈ 0.031 T > 0.020 T, the field-cooled sample actively expels internal flux upon entering the Meissner phase."
+    },
+    {
+      "id": 6,
+      "question": "Why are Type-II superconductors (like NbTi, Nb3Sn, and YBCO) essential for high-field MRI and particle accelerator magnets rather than Type-I materials?",
+      "options": [
+        "Type-I materials have very low Bc (typically < 0.1 T), whereas Type-II materials sustain zero resistance up to very high Bc2",
+        "Type-II materials work at 1000°C",
+        "Type-I materials are electrical insulators",
+        "Type-II materials have zero mass"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Type-II superconductors possess huge upper critical fields Bc2 (tens of Tesla) while maintaining zero DC resistance via vortex pinning."
+    },
+    {
+      "id": 7,
+      "question": "On an M vs. H magnetization curve of a Type-I superconductor, what occurs immediately at H = Hc?",
+      "options": [
+        "Gradual linear decay to zero at Hc2",
+        "A sharp discontinuous drop of diamagnetic magnetization M to ~0",
+        "M doubles in magnitude",
+        "M switches to +H"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Type-I superconductors undergo a first-order transition at Hc, abruptly losing diamagnetic screening."
+    },
+    {
+      "id": 8,
+      "question": "What distinguishes a normal metal like Copper from a superconductor as T approaches 0 K?",
+      "options": [
+        "Copper retains a finite residual resistance R0 due to impurities, while a superconductor drops strictly to R = 0",
+        "Copper exhibits the Meissner effect at 4 K",
+        "Copper becomes a Type-II vortex lattice",
+        "Both have identical R = 0 below 10 K"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Normal metals saturate at residual resistance R0 > 0 at 0 K and do not expel magnetic flux."
+    },
+    {
+      "id": 9,
+      "question": "Which condition defines a Type-II superconductor in Ginzburg–Landau theory (in terms of κ = λL / ξ)?",
+      "options": [
+        "κ < 1 / √2",
+        "κ > 1 / √2",
+        "κ = 0",
+        "λL = 0"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When κ = λL / ξ > 1/√2, surface energy between normal and superconducting domains is negative, favoring Abrikosov vortex formation."
+    },
+    {
+      "id": 10,
+      "question": "During 3D magnetic levitation above a liquid-nitrogen-cooled YBCO pellet, what causes the levitated magnet to drop onto the pellet as it warms up?",
+      "options": [
+        "The magnet loses all magnetization at 92 K",
+        "YBCO warms past Tc (92 K), destroying screening supercurrents and flux pinning",
+        "Gravity doubles at 92 K",
+        "Air pressure pushes it down"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Above Tc = 92 K, YBCO transitions to the normal state, screening currents decay, and magnetic flux passes freely through the pellet."
+    }
+  ]
+}

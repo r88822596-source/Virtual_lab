@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Virtual Lab — Superconductivity and the Meissner Effect</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <div id="sim-app">
+    <header class="sim-topbar">
+      <div class="sim-title-group">
+        <span class="sim-badge">3D CRYOGENIC LAB</span>
+        <h1>Superconductivity &amp; Meissner–Ochsenfeld Effect</h1>
+      </div>
+      <div class="sim-camera-bar">
+        <span class="cam-label">Camera:</span>
+        <button class="cam-btn active" data-cam="iso">Cryostat 3D</button>
+        <button class="cam-btn" data-cam="close">Levitation Zoom</button>
+        <button class="cam-btn" data-cam="side">Side Flux View</button>
+        <button class="cam-btn" data-cam="top">Top View</button>
+      </div>
+    </header>
+
+    <div class="sim-workspace">
+      <!-- Left: 3D Cryostat Viewport -->
+      <section class="viewport-pane">
+        <div id="webgl-container"></div>
+
+        <!-- HUD Readouts -->
+        <div class="hud-readout">
+          <div class="hud-card highlight" id="hud-phase-card">
+            <span class="hud-k">Quantum Phase</span>
+            <span class="hud-v" id="hud-phase">MEISSNER STATE</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-k">Resistance R(T)</span>
+            <span class="hud-v" id="hud-res">0.0000 &Omega;</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-k">Internal Flux (B<sub>int</sub>)</span>
+            <span class="hud-v" id="hud-bint">0.000 T</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-k">Susceptibility (&chi;)</span>
+            <span class="hud-v" id="hud-chi">-1.00</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-k">London Depth &lambda;<sub>L</sub>(T)</span>
+            <span class="hud-v" id="hud-lambda">212 nm</span>
+          </div>
+        </div>
+
+        <!-- Levitation / Comparison Status Badge -->
+        <div class="surface-badge">
+          <div class="sb-title" id="sb-title">YBCO (Type-II High-T<sub>c</sub>, T<sub>c</sub> = 92.0 K)</div>
+          <div class="sb-desc" id="sb-desc">Levitation Active — Screening supercurrents expel flux; Abrikosov pinning stabilizes magnet.</div>
+        </div>
+
+        <div class="hud-legend">
+          <span><i class="dot bfield"></i> Magnetic Field Lines (B)</span>
+          <span><i class="dot screen"></i> Screening Current</span>
+          <span id="legend-vortex" class="hidden"><i class="dot vortex"></i> Abrikosov Vortices</span>
+          <span class="drag-hint">Drag: Orbit &bull; Scroll: Zoom &bull; Right-Drag: Pan</span>
+        </div>
+      </section>
+
+      <!-- Right: Controls, Plots & Observation Table -->
+      <aside class="control-pane">
+        <div class="panel-section">
+          <div class="section-head">1. Superconductor &amp; Cooling Mode</div>
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="sel-material"><span>Specimen Material</span></label>
+            <select id="sel-material">
+              <option value="ybco">YBCO Ceramic — Type-II (T_c = 92.0 K)</option>
+              <option value="pb">Lead (Pb) — Type-I (T_c = 7.19 K)</option>
+              <option value="hg">Mercury (Hg) — Type-I (T_c = 4.15 K)</option>
+              <option value="nb">Niobium (Nb) — Type-II (T_c = 9.25 K)</option>
+              <option value="mgb2">MgB2 — Type-II (T_c = 39.0 K)</option>
+            </select>
+          </div>
+
+          <div class="mode-tabs" id="cool-tabs">
+            <button class="mode-btn active" data-cool="fc">Field-Cooled (FC)</button>
+            <button class="mode-btn" data-cool="zfc">Zero-Field (ZFC)</button>
+            <button class="mode-btn" data-cool="perfect">Perfect Cond. (Sim)</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">2. Cryogenic Temperature &amp; Magnetic Field</div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Cryostat Temperature (T)</span>
+              <strong id="val-temp">77.0 K</strong>
+            </div>
+            <input type="range" id="slider-temp" min="2" max="150" step="0.5" value="77" />
+            <div class="preset-chips">
+              <button class="chip" data-temp="4.2">LHe (4.2 K)</button>
+              <button class="chip active" data-temp="77">LN2 (77 K)</button>
+              <button class="chip" data-temp="120">Warm (120 K)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Applied Magnetic Field (B<sub>app</sub>)</span>
+              <strong id="val-bfield">0.006 T</strong>
+            </div>
+            <input type="range" id="slider-bfield" min="0" max="0.500" step="0.002" value="0.006" />
+            <div class="preset-chips">
+              <button class="chip" data-b="0.006">0.006 T</button>
+              <button class="chip" data-b="0.020">0.020 T</button>
+              <button class="chip" data-b="0.060">0.060 T</button>
+              <button class="chip" data-b="0.240">0.240 T</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-record" class="btn-primary">Record Reading</button>
+            <button id="btn-reset" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head plot-head">
+            <span>3. Live Physics Plots</span>
+            <div class="plot-tabs">
+              <button class="plot-tab active" data-plot="rt">R vs T</button>
+              <button class="plot-tab" data-plot="bt">B-T Phase</button>
+              <button class="plot-tab" data-plot="mh">M vs H</button>
+            </div>
+          </div>
+          <canvas id="plot-canvas" width="345" height="180"></canvas>
+          <div class="plot-summary" id="plot-summary">
+            Sharp drop to R = 0 &Omega; at T<sub>c</sub> (compared with Cu reference).
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head plot-head">
+            <span>4. Observation Table (<span id="obs-count">0</span>)</span>
+            <div class="plot-tabs">
+              <button class="btn-tiny" id="btn-export-csv">CSV</button>
+              <button class="btn-tiny danger" id="btn-clear-obs">Clear</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="obs-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Mat.</th>
+                  <th>T (K)</th>
+                  <th>B<sub>app</sub></th>
+                  <th>Phase</th>
+                  <th>B<sub>int</sub></th>
+                  <th>Lift</th>
+                </tr>
+              </thead>
+              <tbody id="obs-tbody">
+                <tr class="empty-row"><td colspan="7">No readings logged yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./js/three.min.js"></script>
+  <script src="./js/OrbitControls.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

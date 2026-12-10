@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Labs — Superconductivity and the Meissner Effect</title>
+  <link rel="stylesheet" href="./portal/portal.css" />
+</head>
+<body>
+  <header class="vl-header">
+    <button id="sidebar-toggle" class="vl-hamburger" aria-label="Toggle navigation menu" title="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a href="#aim" class="vl-brand" data-section="aim">
+      <img
+        src="./portal/virtual-labs-logo.jpg"
+        alt="Virtual Labs — An MoE Govt of India Initiative"
+        class="vl-logo-img"
+      />
+    </a>
+  </header>
+  <div class="vl-orange-bar"></div>
+
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#aim" data-section="aim">Physical Sciences</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-section="aim">Solid State Physics</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-section="aim">Experiments</a>
+  </nav>
+
+  <div class="vl-layout" id="vl-layout">
+    <aside class="vl-sidebar" id="vl-sidebar">
+      <ul class="vl-nav-list">
+        <li><a href="#aim" class="vl-nav-link active" data-section="aim">Aim</a></li>
+        <li><a href="#theory" class="vl-nav-link" data-section="theory">Theory</a></li>
+        <li><a href="#pretest" class="vl-nav-link" data-section="pretest">Pretest</a></li>
+        <li><a href="#procedure" class="vl-nav-link" data-section="procedure">Procedure</a></li>
+        <li><a href="#simulation" class="vl-nav-link" data-section="simulation">Simulation</a></li>
+        <li><a href="#posttest" class="vl-nav-link" data-section="posttest">Posttest</a></li>
+        <li><a href="#references" class="vl-nav-link" data-section="references">References</a></li>
+        <li><a href="#feedback" class="vl-nav-link" data-section="feedback">Feedback</a></li>
+      </ul>
+    </aside>
+
+    <main class="vl-main">
+      <div class="vl-title-bar">
+        <h1 class="vl-exp-title">Superconductivity and the Meissner Effect</h1>
+      </div>
+
+      <div class="vl-content" id="vl-content">
+        <!-- AIM -->
+        <section id="sec-aim" class="vl-section active">
+          <div class="callout-box">
+            <h3>Primary Experimental Aim</h3>
+            <p>
+              To investigate <strong>Superconductivity</strong> and the <strong>Meissner–Ochsenfeld Effect</strong> inside an interactive
+              3D Cryogenic Magneto-Transport Laboratory, verify the sharp collapse of electrical resistance to zero at
+              <strong>T<sub>c</sub></strong>, map <strong>Type-I</strong> and <strong>Type-II</strong> phase diagrams, and demonstrate
+              <strong>3D magnetic levitation</strong> via flux expulsion and Abrikosov vortex pinning.
+            </p>
+          </div>
+
+          <h2 class="sub-heading">Specific Objectives</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <h3>1. Zero Resistance &amp; T<sub>c</sub></h3>
+              <p>Measure R(T) across 2–150 K for Hg, Pb, Nb, MgB<sub>2</sub>, and High-T<sub>c</sub> YBCO, contrasting their abrupt transition at T<sub>c</sub> against Copper.</p>
+            </div>
+            <div class="info-card">
+              <h3>2. Meissner Flux Expulsion</h3>
+              <p>Observe 3D magnetic field lines bowing outward below T<sub>c</sub> under both Zero-Field-Cooled (ZFC) and Field-Cooled (FC) regimes (B<sub>int</sub> = 0, &chi; = &minus;1).</p>
+            </div>
+            <div class="info-card">
+              <h3>3. Type-I vs. Type-II Phase Boundaries</h3>
+              <p>Verify the parabolic critical field B<sub>c</sub>(T) = B<sub>c</sub>(0)[1 &minus; (T/T<sub>c</sub>)&sup2;] and distinguish Type-I breakdown from Type-II Mixed Vortex states.</p>
+            </div>
+            <div class="info-card">
+              <h3>4. London Depth &amp; 3D Levitation</h3>
+              <p>Track London penetration depth &lambda;<sub>L</sub>(T) growth near T<sub>c</sub> and observe stable 3D NdFeB magnet levitation over liquid-nitrogen-cooled YBCO.</p>
+            </div>
+          </div>
+
+          <h2 class="sub-heading">Expected Learning Outcomes</h2>
+          <ul class="outcome-list">
+            <li>Distinguish a true superconductor (active Meissner flux expulsion) from a hypothetical perfect conductor (flux trapping when field-cooled).</li>
+            <li>Interpret R–T transition curves, B–T phase boundaries, and M–H magnetization loops for Type-I and Type-II materials.</li>
+            <li>Explain why Type-II superconductors with high B<sub>c2</sub> and flux pinning enable MRI magnets and maglev applications.</li>
+          </ul>
+        </section>
+
+        <!-- THEORY -->
+        <section id="sec-theory" class="vl-section">
+          <h2>1. Zero Electrical Resistance &amp; Critical Temperature (T<sub>c</sub>)</h2>
+          <p>
+            In ordinary metals such as Copper, electrical resistance drops with cooling and saturates at a finite residual resistance <i>R</i><sub>0</sub>.
+            In a <b>superconductor</b> (discovered by H. Kamerlingh Onnes in Mercury at 4.15 K in 1911), Cooper electron pairs form below a material-specific
+            <b>critical temperature T<sub>c</sub></b>, dropping DC resistance strictly to zero:
+          </p>
+          <div class="eq-box">R(T) = 0 &nbsp;&nbsp; for T &lt; T<sub>c</sub> and B &lt; B<sub>c</sub>(T)</div>
+
+          <h2>2. The Meissner–Ochsenfeld Effect &amp; Perfect Diamagnetism</h2>
+          <p>
+            By Faraday's law, a hypothetical <i>perfect conductor</i> (&rho; = 0 only) cooled in a magnetic field would trap magnetic flux inside.
+            In contrast, Meissner and Ochsenfeld (1933) showed that a real superconductor <b>actively expels magnetic flux</b> from its bulk regardless
+            of whether it is Zero-Field-Cooled (ZFC) or Field-Cooled (FC):
+          </p>
+          <div class="eq-box">B<sub>int</sub> = &mu;<sub>0</sub>(H + M) = 0 &nbsp;&rArr;&nbsp; M = &minus;H, &nbsp;&nbsp; &chi; = &minus;1</div>
+
+          <figure class="schematic-card">
+            <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" class="schematic-svg" role="img" aria-label="Normal State vs Meissner State vs Type-II Mixed State">
+              <rect x="8" y="8" width="744" height="189" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <!-- Panel 1: Normal -->
+              <rect x="24" y="22" width="220" height="160" rx="6" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="134" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1. Normal State (T &ge; Tc)</text>
+              <rect x="74" y="86" width="120" height="32" rx="4" fill="#94a3b8" stroke="#475569"/>
+              <line x1="94" y1="54" x2="94" y2="152" stroke="#0284c7" stroke-width="2"/>
+              <line x1="134" y1="54" x2="134" y2="152" stroke="#0284c7" stroke-width="2"/>
+              <line x1="174" y1="54" x2="174" y2="152" stroke="#0284c7" stroke-width="2"/>
+              <text x="134" y="172" text-anchor="middle" font-size="10.5" fill="#78350f">Flux penetrates freely (B_int = B_app)</text>
+
+              <!-- Panel 2: Meissner -->
+              <rect x="270" y="22" width="220" height="160" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+              <text x="380" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">2. Meissner State (T &lt; Tc, B &lt; Bc1)</text>
+              <rect x="320" y="86" width="120" height="32" rx="4" fill="#334155" stroke="#fde047" stroke-width="2"/>
+              <path d="M 355 54 Q 290 102 355 152" fill="none" stroke="#0284c7" stroke-width="2"/>
+              <path d="M 405 54 Q 470 102 405 152" fill="none" stroke="#0284c7" stroke-width="2"/>
+              <text x="380" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde047">B_int = 0</text>
+              <text x="380" y="172" text-anchor="middle" font-size="10.5" fill="#065f46">Complete flux expulsion (&chi; = -1)</text>
+
+              <!-- Panel 3: Type-II Mixed -->
+              <rect x="516" y="22" width="220" height="160" rx="6" fill="#eff6ff" stroke="#2c99ce" stroke-width="1.5"/>
+              <text x="626" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4e78">3. Type-II Mixed (Bc1 &lt; B &lt; Bc2)</text>
+              <rect x="566" y="86" width="120" height="32" rx="4" fill="#334155" stroke="#fde047" stroke-width="1.5"/>
+              <path d="M 596 54 Q 542 102 596 152" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+              <path d="M 656 54 Q 710 102 656 152" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+              <line x1="612" y1="54" x2="612" y2="152" stroke="#ec4899" stroke-width="2.2" stroke-dasharray="4,2"/>
+              <line x1="640" y1="54" x2="640" y2="152" stroke="#ec4899" stroke-width="2.2" stroke-dasharray="4,2"/>
+              <text x="626" y="172" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Abrikosov Vortices (&Phi;0 = h/2e)</text>
+            </svg>
+            <figcaption>Figure 1: Magnetic flux behavior in Normal, Meissner (Perfect Diamagnet), and Type-II Mixed Vortex states.</figcaption>
+          </figure>
+
+          <h2>3. London Penetration Depth &amp; Critical Magnetic Fields</h2>
+          <p>
+            From the London equations, an external field decays exponentially inside the superconductor surface over the
+            <b>London penetration depth &lambda;<sub>L</sub>(T)</b>, while the critical magnetic field obeys the parabolic law:
+          </p>
+          <div class="eq-box">&lambda;<sub>L</sub>(T) = &lambda;<sub>L</sub>(0) / &radic;[1 &minus; (T/T<sub>c</sub>)<sup>4</sup>], &nbsp;&nbsp;&nbsp; B<sub>c</sub>(T) = B<sub>c</sub>(0) [1 &minus; (T/T<sub>c</sub>)&sup2;]</div>
+
+          <table class="vl-table">
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Type</th>
+                <th>T<sub>c</sub> (K)</th>
+                <th>B<sub>c</sub>(0) / B<sub>c1</sub>(0)</th>
+                <th>B<sub>c2</sub>(0)</th>
+                <th>&lambda;<sub>L</sub>(0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Mercury (Hg)</b></td><td>Type-I</td><td>4.15 K</td><td>0.041 T</td><td>—</td><td>42 nm</td></tr>
+              <tr><td><b>Lead (Pb)</b></td><td>Type-I</td><td>7.19 K</td><td>0.080 T</td><td>—</td><td>39 nm</td></tr>
+              <tr><td><b>Niobium (Nb)</b></td><td>Type-II</td><td>9.25 K</td><td>0.170 T</td><td>0.40 T</td><td>47 nm</td></tr>
+              <tr><td><b>MgB<sub>2</sub></b></td><td>Type-II</td><td>39.0 K</td><td>0.030 T</td><td>16.0 T</td><td>140 nm</td></tr>
+              <tr><td><b>YBCO</b></td><td>Type-II (High-T<sub>c</sub>)</td><td>92.0 K</td><td>0.025 T</td><td>120.0 T</td><td>150 nm</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- PRETEST -->
+        <section id="sec-pretest" class="vl-section">
+          <div class="quiz-header">
+            <h2>Pre-Experiment Self Assessment</h2>
+            <p>Assess your prerequisite understanding of zero resistance, Meissner diamagnetism, and critical temperature.</p>
+          </div>
+          <div id="pretest-container" class="quiz-box"></div>
+        </section>
+
+        <!-- PROCEDURE -->
+        <section id="sec-procedure" class="vl-section">
+          <h2>Step-by-Step Laboratory Procedure</h2>
+          <div class="proc-phase">
+            <h3>Phase 1 — Critical Temperature (T<sub>c</sub>) &amp; 3D Levitation in YBCO</h3>
+            <ol class="proc-list">
+              <li>Open the <b>Simulation</b> tab and select <b>YBCO Ceramic (T<sub>c</sub> = 92.0 K)</b> with <b>B<sub>app</sub> = 0.020 T</b>.</li>
+              <li>Start in the warm Normal state (click <b>Warm 120 K</b>) and confirm finite resistance on the <b>R vs T</b> plot while the NdFeB magnet rests on the disc.</li>
+              <li>Click <b>LN2 (77 K)</b> or drag Temperature below 92 K. Observe resistance drop to <b>0.0000 &Omega;</b>, magnetic field lines expel outward, and the magnet rise into stable 3D levitation!</li>
+            </ol>
+          </div>
+
+          <div class="proc-phase">
+            <h3>Phase 2 — Field-Cooled Meissner Test vs. Perfect Conductor</h3>
+            <ol class="proc-list">
+              <li>Select <b>Lead (Pb, T<sub>c</sub> = 7.19 K)</b>, <b>Field-Cooled (FC)</b> mode, <b>T = 12 K</b>, and <b>B<sub>app</sub> = 0.030 T</b>.</li>
+              <li>Cool below 7.19 K using <b>LHe (4.2 K)</b> and verify active flux expulsion (B<sub>int</sub> = 0.000 T, &chi; = &minus;1.00).</li>
+              <li>Switch cooling mode to <b>Perfect Cond. (Sim)</b> to contrast how a hypothetical non-Meissner conductor would trap flux instead of levitating.</li>
+            </ol>
+          </div>
+
+          <div class="proc-phase">
+            <h3>Phase 3 — Type-I Breakdown vs. Type-II Mixed Vortex State</h3>
+            <ol class="proc-list">
+              <li>With <b>Lead (Pb)</b> at 4.2 K, increase <b>B<sub>app</sub></b> past B<sub>c</sub>(4.2 K) &approx; 0.053 T and observe sudden quenching on the <b>B–T Phase</b> and <b>M vs H</b> plots.</li>
+              <li>Switch to <b>Niobium (Nb, Type-II)</b> at 4.2 K and sweep <b>B<sub>app</sub></b> between 0.14 T and 0.30 T to observe quantized <b>Abrikosov Vortex Tubes</b> inside the Mixed state while R = 0 persists.</li>
+              <li>Click <b>Record Reading</b> across all states and click <b>CSV</b> to export your dataset.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SIMULATION -->
+        <section id="sec-simulation" class="vl-section sim-section">
+          <div class="sim-frame-bar">
+            <span>Interactive 3D Cryogenic Superconductivity &amp; Meissner Levitation Lab</span>
+            <a href="./experiment/simulation/index.html" target="_blank" rel="noopener" class="vl-btn-outline">Open Fullscreen ↗</a>
+          </div>
+          <iframe
+            id="sim-iframe"
+            src="./experiment/simulation/index.html"
+            title="3D Superconductivity and Meissner Effect Simulation"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </section>
+
+        <!-- POSTTEST -->
+        <section id="sec-posttest" class="vl-section">
+          <div class="quiz-header">
+            <h2>Post-Experiment Evaluation</h2>
+            <p>Verify your understanding of critical fields, London penetration depth, Type-I vs Type-II vortices, and levitation.</p>
+          </div>
+          <div id="posttest-container" class="quiz-box"></div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section id="sec-references" class="vl-section">
+          <h2>Academic References</h2>
+          <ol class="ref-list">
+            <li><b>Kittel, C. (2005).</b> <i>Introduction to Solid State Physics</i> (8th Edition), Chapter 10: Superconductivity. John Wiley &amp; Sons.</li>
+            <li><b>Tinkham, M. (2004).</b> <i>Introduction to Superconductivity</i> (2nd Edition). Dover Publications.</li>
+            <li><b>Ashcroft, N. W., &amp; Mermin, N. D. (1976).</b> <i>Solid State Physics</i>, Chapter 34. Brooks/Cole.</li>
+            <li><b>Poole, C. P., Farach, H. A., Creswick, R. J., &amp; Prozorov, R. (2014).</b> <i>Superconductivity</i> (3rd Edition). Elsevier.</li>
+            <li><b>Meissner, W., &amp; Ochsenfeld, R. (1933).</b> <i>Ein neuer Effekt bei Eintritt der Supraleitfähigkeit</i>. Naturwissenschaften, 21(44), 787–788.</li>
+            <li><b>Virtual Labs Initiative</b>, Ministry of Education, Government of India — <a href="https://www.vlab.co.in/" target="_blank" rel="noopener">https://www.vlab.co.in/</a></li>
+          </ol>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="sec-feedback" class="vl-section">
+          <h2>Experiment Feedback</h2>
+          <p class="lead-text">Share your feedback on the 3D Superconductivity &amp; Meissner Effect simulation.</p>
+          <form id="feedback-form" class="fb-form">
+            <div class="fb-field">
+              <label for="fb-name">Student / Faculty Name</label>
+              <input type="text" id="fb-name" required placeholder="Enter your name" />
+            </div>
+            <div class="fb-field">
+              <label for="fb-rating">How clear was the 3D Meissner flux expulsion &amp; levitation visualization?</label>
+              <select id="fb-rating">
+                <option value="5">5 — Excellent</option>
+                <option value="4">4 — Very Good</option>
+                <option value="3">3 — Good</option>
+                <option value="2">2 — Fair</option>
+                <option value="1">1 — Needs Improvement</option>
+              </select>
+            </div>
+            <div class="fb-field">
+              <label for="fb-comments">Suggestions / Remarks</label>
+              <textarea id="fb-comments" rows="4" placeholder="Write your feedback here..."></textarea>
+            </div>
+            <button type="submit" class="vl-btn-primary">Submit Feedback</button>
+            <div id="fb-status" class="fb-status"></div>
+          </form>
+        </section>
+      </div>
+
+      <footer class="vl-footer">
+        <span>Virtual Labs Phase-3 Format &bull; Experiment: <b>Superconductivity and the Meissner Effect</b></span>
+        <span>Solid State Physics &amp; Cryogenic Materials Lab</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./portal/portal.js"></script>
+</body>
+</html>
